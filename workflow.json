@@ -1,0 +1,99 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "config_agent",
+        "type": "Agent",
+        "label": "Campaign Configuration Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "voice_agent",
+        "type": "Agent",
+        "label": "Sales Voice Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "analytics_agent",
+        "type": "Agent",
+        "label": "Campaign Analytics Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "config_agent" },
+      { "source": "input_node", "target": "voice_agent" },
+      { "source": "input_node", "target": "analytics_agent" },
+      { "source": "config_agent", "target": "output_node" },
+      { "source": "voice_agent", "target": "output_node" },
+      { "source": "analytics_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "voice_agent",
+      "agent_id": "699de1f007f7f258fefe98ae",
+      "name": "Sales Voice Agent",
+      "description": "Conducts live outbound sales conversations with prospects via voice. Introduces itself as AI, uses personalization variables (name, company), follows configured call script/persona, handles objections with one gentle persistence attempt, detects opt-out intent and terminates immediately, and books meetings by collecting preferred time and triggering SMS with booking link. Respects max 5-min call duration.",
+      "agent_type": "voice",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "ash"
+      },
+      "image_output_config": null,
+      "file_output": false,
+      "tool_configs": [],
+      "managed_agents": []
+    },
+    {
+      "node_id": "config_agent",
+      "agent_id": "699de1dcda7f40ceb5e06c20",
+      "name": "Campaign Configuration Agent",
+      "description": "Chat-based assistant that helps Campaign Managers draft and refine AI call scripts, configure persona tone, suggest optimal calling windows, and review campaign setup before launch. Provides best-practice guidance for objection handling and TCPA-compliant openers.",
+      "agent_type": "json",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "tool_configs": [],
+      "managed_agents": []
+    },
+    {
+      "node_id": "analytics_agent",
+      "agent_id": "699de1dd493c2edf43e0e7fc",
+      "name": "Campaign Analytics Agent",
+      "description": "Chat-based agent that answers natural-language questions about campaign performance -- connect rates, meeting conversions, retry effectiveness, best calling windows, objection patterns. Queries campaign and call data from PostgreSQL to generate insights.",
+      "agent_type": "json",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1.0,
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "tool_configs": [],
+      "managed_agents": []
+    }
+  ]
+}

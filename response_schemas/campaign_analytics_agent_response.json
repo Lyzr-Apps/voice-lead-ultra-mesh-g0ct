@@ -1,0 +1,22 @@
+{
+  "agent_name": "Campaign Analytics Agent",
+  "agent_id": "699de1dd493c2edf43e0e7fc",
+  "description": "Chat-based agent that answers natural-language questions about campaign performance \u2014 connect rates, meeting conversions, retry effectiveness, best calling windows, objection patterns. Queries campaign and call data from PostgreSQL to generate insights.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response": "string",
+    "metadata": {
+      "category": "string",
+      "confidence": "number"
+    }
+  },
+  "example_response": {
+    "response": "The agent's response text",
+    "metadata": {
+      "category": "Category of the response",
+      "confidence": 0
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "agents": {
+    "sales_voice_agent": {
+      "agent_id": "699de1f007f7f258fefe98ae",
+      "name": "Sales Voice Agent",
+      "node_id": "voice_agent",
+      "agent_type": "voice",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "ash"
+      },
+      "image_output_config": null,
+      "file_output": false,
+      "status": "created"
+    },
+    "campaign_configuration_agent": {
+      "agent_id": "699de1dcda7f40ceb5e06c20",
+      "name": "Campaign Configuration Agent",
+      "node_id": "config_agent",
+      "agent_type": "json",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "status": "created"
+    },
+    "campaign_analytics_agent": {
+      "agent_id": "699de1dd493c2edf43e0e7fc",
+      "name": "Campaign Analytics Agent",
+      "node_id": "analytics_agent",
+      "agent_type": "json",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1.0,
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "status": "created"
+    }
+  },
+  "workflow_created": true,
+  "total_agents": 3,
+  "agent_pattern": "independent"
+}

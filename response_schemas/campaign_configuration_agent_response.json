@@ -1,0 +1,22 @@
+{
+  "agent_name": "Campaign Configuration Agent",
+  "agent_id": "699de1dcda7f40ceb5e06c20",
+  "description": "Chat-based assistant that helps Campaign Managers draft and refine AI call scripts, configure persona tone, suggest optimal calling windows, and review campaign setup before launch. Provides best-practice guidance for objection handling and TCPA-compliant openers.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response": "string",
+    "metadata": {
+      "category": "string",
+      "confidence": "number"
+    }
+  },
+  "example_response": {
+    "response": "The agent's response text",
+    "metadata": {
+      "category": "Category of the response",
+      "confidence": 0
+    }
+  }
+}

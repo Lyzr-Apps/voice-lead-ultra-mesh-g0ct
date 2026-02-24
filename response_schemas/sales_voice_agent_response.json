@@ -1,0 +1,8 @@
+{
+  "agent_name": "Sales Voice Agent",
+  "agent_id": "699de1f007f7f258fefe98ae",
+  "description": "Conducts live outbound sales conversations with prospects via voice. Introduces itself as AI, uses personalization variables (name, company), follows configured call script/persona, handles objections with one gentle persistence attempt, detects opt-out intent and terminates immediately, and books meetings by collecting preferred time and triggering SMS with booking link. Respects max 5-min call duration.",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "auto_generated": true
+}
